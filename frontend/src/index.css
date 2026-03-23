@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #0d0d0f;
+  --bg-card: #141416;
+  --bg-input: #1a1a1d;
+  --border: #2a2a2e;
+  --border-hover: #3a3a3e;
+  --text-primary: #f0f0f2;
+  --text-secondary: #8a8a90;
+  --text-muted: #55555a;
+  --accent: #4f9cf9;
+  --accent-dim: rgba(79,156,249,0.12);
+  --success: #4ade80;
+  --success-dim: rgba(74,222,128,0.1);
+  --warning: #fbbf24;
+  --warning-dim: rgba(251,191,36,0.1);
+  --danger: #f87171;
+  --danger-dim: rgba(248,113,113,0.1);
+  --font-sans: 'Syne', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+button { font-family: var(--font-sans); cursor: pointer; }
+input, textarea { font-family: var(--font-sans); }

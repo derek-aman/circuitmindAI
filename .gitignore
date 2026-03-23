@@ -1,0 +1,33 @@
+# ── Backend ──────────────────────────────
+backend/.env
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.pytest_cache/
+backend/venv/
+backend/env/
+backend/*.egg-info/
+backend/dist/
+backend/build/
+backend/test_circuit.svg
+
+# ── Frontend ─────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# ── OS files ─────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── VS Code ──────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+
+# ── Misc ─────────────────────────────────
+*.log
+*.zip
