@@ -368,3 +368,13 @@
   color: var(--text-secondary);
   line-height: 1.7;
 }
+
+
+@media (max-width: 768px) {
+  .page { padding: 1rem; }
+  .tabs { gap: 0; }
+  .tab { padding: 8px 10px; font-size: 12px; }
+  .pageHeader { flex-wrap: wrap; }
+  .betaBadge { margin-left: 0; }
+  .buildBtn { width: 100%; }
+}

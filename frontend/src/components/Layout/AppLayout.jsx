@@ -3,12 +3,13 @@ import { useAuthStore } from '../../store/authStore'
 import styles from './Layout.module.css'
 
 const nav = [
-  { to: '/app', label: 'Dashboard', icon: '▦', end: true },
-  { to: '/app/debug', label: 'Circuit Debugger', icon: '🔍' },
-  { to: '/app/components', label: 'Component Selector', icon: '🧩' },
-  { to: '/app/spice', label: 'SPICE Generator', icon: '⚡' },
-  { to: '/app/history', label: 'History', icon: '🕐' },
-  { to: '/app/builder', label: 'Circuit Builder', icon: '🏗' },
+  { to: '/app',            label: 'Dashboard',  icon: '▦', end: true },
+  { to: '/app/debug',      label: 'Debugger',   icon: '🔍' },
+  { to: '/app/components', label: 'Components', icon: '🧩' },
+  { to: '/app/spice',      label: 'SPICE',      icon: '⚡' },
+  { to: '/app/builder',    label: 'Builder',    icon: '🏗' },
+  { to: '/app/analyzer',   label: 'Analyzer',   icon: '🔬' },
+  { to: '/app/history',    label: 'History',    icon: '🕐' },
 ]
 
 export default function AppLayout({ children }) {

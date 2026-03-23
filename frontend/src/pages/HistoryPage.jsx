@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import api from '../utils/api'
 import styles from './HistoryPage.module.css'
 
 const MODULE_CONFIG = {
-  debugger:   { label: 'Debugger',   color: '#f87171', icon: '🔍' },
-  components: { label: 'Components', color: '#fbbf24', icon: '🧩' },
-  spice:      { label: 'SPICE',      color: '#4ade80', icon: '⚡' },
+  debugger:  { label: 'Debugger',  color: '#4f9cf9', icon: '🔍' },
+  components:{ label: 'Components',color: '#f59e0b', icon: '🧩' },
+  spice:     { label: 'SPICE',     color: '#4ade80', icon: '⚡' },
+  builder:   { label: 'Builder',   color: '#a78bfa', icon: '🏗' },
+  analyzer:  { label: 'Analyzer',  color: '#fb7185', icon: '🔬' },
 }
+
+const FILTERS = ['all', 'debugger', 'spice', 'builder', 'analyzer']
 
 export default function HistoryPage() {
   const [sessions, setSessions] = useState([])
@@ -52,39 +55,70 @@ export default function HistoryPage() {
           <p className={styles.sub}>Your past analysis sessions</p>
         </div>
         <div className={styles.filters}>
-          {['all', 'debugger', 'spice'].map(f => (
-            <button
-              key={f}
-              className={`${styles.filterBtn} ${filter === f ? styles.filterActive : ''}`}
-              onClick={() => setFilter(f)}
-            >
-              {f === 'all' ? 'All' : MODULE_CONFIG[f]?.label}
-            </button>
-          ))}
+          {FILTERS.map(f => {
+            const cfg = MODULE_CONFIG[f]
+            return (
+              <button
+                key={f}
+                className={`${styles.filterBtn} ${filter === f ? styles.filterActive : ''}`}
+                style={filter === f && cfg ? { borderColor: cfg.color, color: cfg.color } : {}}
+                onClick={() => setFilter(f)}
+              >
+                {f === 'all' ? 'All' : `${cfg?.icon} ${cfg?.label}`}
+              </button>
+            )
+          })}
         </div>
       </div>
 
+      {/* Stats row */}
+      {!loading && sessions.length > 0 && (
+        <div className={styles.statsRow}>
+          {Object.entries(MODULE_CONFIG).map(([key, cfg]) => {
+            const count = sessions.filter(s => s.module === key).length
+            return (
+              <div key={key} className={styles.statItem}>
+                <span className={styles.statIcon} style={{ color: cfg.color }}>{cfg.icon}</span>
+                <span className={styles.statCount}>{count}</span>
+                <span className={styles.statLabel}>{cfg.label}</span>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
       {loading ? (
-        <div className={styles.empty}>Loading...</div>
+        <div className={styles.empty}>
+          <span className={styles.loadingDots}>
+            <span /><span /><span />
+          </span>
+          Loading sessions...
+        </div>
       ) : filtered.length === 0 ? (
-        <div className={styles.empty}>No sessions yet. Start analyzing circuits!</div>
+        <div className={styles.empty}>
+          No {filter === 'all' ? '' : filter} sessions yet.
+        </div>
       ) : (
         <div className={styles.list}>
           {filtered.map((s) => {
             const cfg = MODULE_CONFIG[s.module] || MODULE_CONFIG.debugger
             return (
               <div key={s.id} className={styles.item}>
-                <div className={styles.itemIcon} style={{ color: cfg.color }}>
-                  {cfg.icon}
+                <div
+                  className={styles.itemIconWrap}
+                  style={{ background: `${cfg.color}15`, border: `1px solid ${cfg.color}30` }}
+                >
+                  <span className={styles.itemIcon}>{cfg.icon}</span>
                 </div>
                 <div className={styles.itemBody}>
                   <div className={styles.itemDesc}>{s.circuit_description}</div>
-                  <div className={styles.itemMeta}>
-                    {s.verdict || s.title || ''}
-                  </div>
+                  <div className={styles.itemMeta}>{s.verdict || s.title || ''}</div>
                 </div>
                 <div className={styles.itemRight}>
-                  <span className={styles.moduleBadge} style={{ color: cfg.color }}>
+                  <span
+                    className={styles.moduleBadge}
+                    style={{ color: cfg.color, background: `${cfg.color}15`, border: `1px solid ${cfg.color}25` }}
+                  >
                     {cfg.label}
                   </span>
                   <span className={styles.itemDate}>{formatDate(s.created_at)}</span>

@@ -9,6 +9,7 @@ import ComponentSelectorPage from './pages/ComponentSelectorPage'
 import SpiceGenPage from './pages/SpiceGenPage'
 import HistoryPage from './pages/HistoryPage'
 import BuilderPage from './pages/BuilderPage'
+import AnalyzerPage from './pages/AnalyzerPage'
 
 function ProtectedLayout() {
   const { token } = useAuthStore()
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="spice" element={<SpiceGenPage />} />
           <Route path="history" element={<HistoryPage />} />
           <Route path="builder" element={<BuilderPage />} />
+          <Route path="analyzer" element={<AnalyzerPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

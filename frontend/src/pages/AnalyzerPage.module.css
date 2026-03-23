@@ -1,0 +1,515 @@
+.page {
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+
+.pageIcon {
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pageTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.pageSub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.poweredBy {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* Drop zone */
+.dropZone {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 1rem;
+  background: var(--bg-card);
+}
+
+.dropZone:hover { border-color: var(--accent); }
+.dragOver { border-color: var(--accent); background: var(--accent-dim); }
+.hasFile { cursor: default; padding: 1rem; }
+
+.dropContent { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+.dropIcon { font-size: 28px; color: var(--text-muted); }
+
+.dropText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.dropSub { font-size: 12px; color: var(--text-muted); }
+
+/* File preview */
+.filePreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.previewImg {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.pdfPreview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem;
+}
+
+.pdfIcon { font-size: 32px; }
+
+.pdfName {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.removeBtn {
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  transition: all 0.15s;
+}
+
+.removeBtn:hover { border-color: var(--danger); color: var(--danger); }
+
+/* Notes */
+.notesWrap { margin-bottom: 1rem; }
+
+.notesInput {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  outline: none;
+  resize: none;
+  transition: border-color 0.15s;
+  line-height: 1.6;
+}
+
+.notesInput:focus { border-color: var(--accent); }
+.notesInput::placeholder { color: var(--text-muted); }
+
+/* Analyze button */
+.analyzeBtn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  margin-bottom: 1.5rem;
+  transition: opacity 0.15s;
+}
+
+.analyzeBtn:hover { opacity: 0.85; }
+.analyzeBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.loadingRow { display: flex; align-items: center; gap: 8px; justify-content: center; }
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Loading card */
+.loadingCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.loadingStep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.stepDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.2s infinite;
+  flex-shrink: 0;
+}
+@keyframes blink { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+/* Results */
+.results {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Summary bar */
+.summaryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summaryLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.circuitType {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.complexityBadge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.scoreWrap { text-align: right; }
+
+.scoreNum {
+  font-size: 28px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.scoreOf {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.scoreLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 10px 12px;
+  font-size: 12.5px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  transition: all 0.15s;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+
+.tab:hover { color: var(--text-primary); }
+.tabActive { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Tab content */
+.tabContent { padding: 20px; }
+
+/* Overview */
+.overviewText {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.metaItem {
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metaLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metaVal {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.safetyBox {
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.25);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+
+.safetyTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #f87171;
+  margin-bottom: 8px;
+}
+
+.safetyItem {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding: 3px 0;
+}
+
+/* Issues */
+.issueCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.issueCard:last-child { margin-bottom: 0; }
+
+.issueHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.severityBadge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+
+.issueTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.issueDesc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.issueFix {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.fixLabel { color: #4ade80; font-weight: 500; }
+
+.emptyState {
+  text-align: center;
+  padding: 2rem;
+  font-size: 14px;
+  color: #4ade80;
+}
+
+/* Components table */
+.compTable { width: 100%; }
+
+.compTableHeader {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.5fr 2fr;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+}
+
+.compTableRow {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.5fr 2fr;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  align-items: start;
+}
+
+.compTableRow:last-child { border-bottom: none; }
+
+.compName { color: var(--text-primary); font-weight: 500; }
+.compValue { color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
+.compQty { color: var(--text-muted); text-align: center; }
+.compPurpose { color: var(--text-secondary); line-height: 1.5; }
+
+/* Improvements */
+.improvCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.improvCard:last-child { margin-bottom: 0; }
+
+.improvHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.improvTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.impactBadge {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.improvDesc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Tips */
+.tipCard {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.tipCard:last-child { margin-bottom: 0; }
+
+.tipNum {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  border: 1px solid rgba(79,156,249,0.3);
+}
+
+.tipText {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+
+@media (max-width: 768px) {
+  .page { padding: 1rem; }
+  .pageHeader { flex-wrap: wrap; }
+  .poweredBy { margin-left: 0; }
+  .tabs { gap: 0; overflow-x: auto; }
+  .tab { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+  .compTableHeader,
+  .compTableRow { grid-template-columns: 1fr 1fr; }
+  .compTableHeader span:nth-child(3),
+  .compTableHeader span:nth-child(4),
+  .compTableRow span:nth-child(3),
+  .compTableRow span:nth-child(4) { display: none; }
+  .metaGrid { grid-template-columns: 1fr 1fr; }
+  .summaryBar { flex-direction: column; gap: 10px; }
+  .analyzeBtn { width: 100%; }
+}
